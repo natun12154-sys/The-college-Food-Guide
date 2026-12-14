@@ -436,7 +436,7 @@ function floatWordsHtml(txt,step){
   window.addEventListener("resize",buildHeroBg);
 })();
 
-// แก้ข้อมูลร้านและเมนูตรงนี้ได้เลย. ใส่รูปจริงโดยเพิ่ม img: "รูป/ชื่อรูป.jpg" ในแต่ละร้าน
+// แก้ข้อมูลร้านและเมนูตรงนี้ได้เลย. ใส่รูปจริงโดยเพิ่ม img: "ชื่อรูป.jpg" ในแต่ละร้าน
 var shops=[
 {id:"shop-1",name:"ร้านโดนเส้น",tag:"ชาบู",emoji:"🥘",c:["#FFB020","#FF7A00"],menu:[
 ["ลูกชิ้นไม้ละ",10],["เนื้อสัตว์อย่างละ",10],["ผักอย่างละ",10],["เส้นอย่างละ",10],["มาม่า",10],["มาม่าเกาหลี",15]]},
@@ -485,7 +485,7 @@ function cards(q){
   if(!list.length)return '<div class="empty">ไม่เจอร้านหรือเมนูที่ค้นหา 🍽️</div>';
   return list.map(function(x){
     var liked=f.indexOf(x.id)>-1;
-    return '<a class="shop" href="#'+x.id+'"><i class="fav'+(liked?" on":"")+'" data-id="'+x.id+'"><img src="'+(liked?"รูป/1000018158.png":"รูป/1796899489030.png")+'" alt="'+(liked?"ถูกใจ":"ยังไม่ถูกใจ")+'"></i>'+pic(x)+'<b>'+x.name+'</b><span>'+x.tag+'</span>'+(minP(x)!==null?'<small class="price">เริ่มต้น '+minP(x)+' บาท</small>':'')+'</a>';
+    return '<a class="shop" href="#'+x.id+'"><i class="fav'+(liked?" on":"")+'" data-id="'+x.id+'"><img src="'+(liked?"1000018158.png":"1796899489030.png")+'" alt="'+(liked?"ถูกใจ":"ยังไม่ถูกใจ")+'"></i>'+pic(x)+'<b>'+x.name+'</b><span>'+x.tag+'</span>'+(minP(x)!==null?'<small class="price">เริ่มต้น '+minP(x)+' บาท</small>':'')+'</a>';
   }).join("");
 }
 function reorderGrid(grid,q,topId){
@@ -575,7 +575,7 @@ document.addEventListener("click",function(e){
     var g=document.querySelector(".grid"),qi=document.getElementById("q");
     if(liked){
       var img=fv.querySelector("img");
-      if(img){img.src="รูป/1000018158.png";img.alt="ถูกใจ";}
+      if(img){img.src="1000018158.png";img.alt="ถูกใจ";}
       fv.classList.add("on");
       fv.classList.remove("pop");
       void fv.offsetWidth;
@@ -626,8 +626,13 @@ document.addEventListener("click",function(e){
 });
 
 (function(){
-  var foods=[];
-  for(var f=1000017974;f<=1000017992;f++)foods.push("รูป/"+f+".png");
+  var foods=[
+    "1000017973.png","1000017974.png","1000017975.png","1000017976.png",
+    "1000017977.png","1000017978.png","1000017979.png","1000017980.png",
+    "1000017981.png","1000017983.png","1000017984.png","1000017985.png",
+    "1000017986.png","1000017987.png","1000017988.png","1000017989.png",
+    "1000017992.png"
+  ];
   var bg=document.getElementById("bg"),W=innerWidth,H=innerHeight,dist=H+260,n=(W<700?42:64);
   for(var i=0;i<n;i++){
     var s=document.createElement("img");
